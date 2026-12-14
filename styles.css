@@ -1,0 +1,1212 @@
+/* Smart Retail OS — the marketing page.
+   Colours, radii and spacing come from the product's own tokens
+   (docs/Design_System.md §2–§4, apps/android/src/app/globals.css), so the page
+   looks like the software it describes. Logical properties throughout: one
+   stylesheet serves the Arabic RTL page and the English LTR one. */
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #14181b;
+  --ink-2: #52525b;
+  --ink-3: #7c7c85;
+  --primary: #0f7b6c;
+  --primary-dark: #0b5c51;
+  --primary-wash: #f0f7f5;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --band: #0c1a17;
+  --band-2: #12312b;
+  --amber: #b45309;
+  --amber-wash: #fdf6ec;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(12, 26, 23, 0.06);
+  --shadow-md: 0 10px 30px -18px rgba(12, 26, 23, 0.35);
+  --shadow-lg: 0 40px 80px -50px rgba(12, 26, 23, 0.55);
+  --font: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --wrap: 1180px;
+  --section: clamp(56px, 8vw, 112px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The script hides the composed-request block and the status line until they
+   have something to say; a class rule below must not win that argument. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[dir='ltr'] body,
+body[data-lang='en'] {
+  line-height: 1.65;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0;
+  background: var(--surface);
+  padding: 12px 18px;
+  z-index: 100;
+}
+
+.skip:focus {
+  inset-inline-start: 12px;
+  top: 12px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 32px);
+}
+
+.wrap-narrow {
+  max-width: 860px;
+}
+
+/* ── Type ───────────────────────────────────────────────────────────── */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.4;
+}
+
+[dir='rtl'] h3 {
+  line-height: 1.55;
+}
+
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+[dir='rtl'] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+
+.eyebrow-light {
+  color: #7fd8c6;
+}
+
+.lede {
+  margin-top: 20px;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.lede-light {
+  color: #c9d8d4;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+  text-decoration: none;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink-2);
+  background: var(--surface);
+}
+
+.btn-sm {
+  padding: 9px 16px;
+  font-size: 0.9rem;
+}
+
+.btn-lg {
+  padding: 15px 28px;
+  font-size: 1.02rem;
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────── */
+
+.topbar {
+  background: var(--primary);
+  color: #eaf6f3;
+  font-size: 0.88rem;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+}
+
+.topbar a {
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 250, 249, 0.9);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-block-end: 1px solid var(--line);
+}
+
+.head-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 74px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  margin-inline-start: auto;
+  font-size: 0.95rem;
+}
+
+.nav a {
+  color: var(--ink-2);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lang {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  line-height: 1.2;
+}
+
+.lang:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+  text-decoration: none;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────── */
+
+.hero {
+  padding-block: clamp(40px, 6vw, 84px) clamp(40px, 5vw, 64px);
+  background:
+    radial-gradient(1100px 460px at 78% -10%, rgba(15, 123, 108, 0.1), transparent 62%),
+    var(--bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+/* The till is the page's argument, so it gets the full width under the words
+   rather than a 490-pixel thumbnail beside them. */
+.hero-figure {
+  max-width: 100%;
+}
+
+.hero-text h1 {
+  margin-top: 4px;
+  text-wrap: balance;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.offer {
+  margin-top: 26px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--amber-wash);
+  border: 1px solid #f0dcc2;
+  border-inline-start: 4px solid var(--amber);
+  display: grid;
+  gap: 4px;
+  font-size: 0.94rem;
+}
+
+.offer strong {
+  color: #7c3d0a;
+  font-size: 1rem;
+}
+
+.offer span {
+  color: var(--ink-2);
+}
+
+.offer-inline {
+  margin-top: 22px;
+  max-width: 34ch;
+}
+
+/* ── Screenshot frame ───────────────────────────────────────────────── */
+
+.shot {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.shot-bar {
+  display: flex;
+  gap: 7px;
+  padding: 11px 14px;
+  background: #f4f4f2;
+  border-block-end: 1px solid var(--line);
+}
+
+.shot-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.shot img {
+  width: 100%;
+  background: #f7f7f5;
+}
+
+.shot figcaption {
+  padding: 12px 16px 14px;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* A hero with no capture yet: the words take the full width instead of leaving
+   a hole where a screenshot will go. */
+.hero-solo .hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-solo .hero-text {
+  max-width: 74ch;
+}
+
+/* ── Proof strip ────────────────────────────────────────────────────── */
+
+.proof {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  padding-block: 34px;
+}
+
+.proof-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 18px;
+}
+
+[dir='rtl'] .proof-title {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+
+.proof-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* Four items today, five once the installed build's offline selling is
+     proved; auto-fit keeps both looking deliberate rather than short a column. */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 22px;
+}
+
+.proof-list li {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--primary);
+}
+
+.proof-k {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.proof-v {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────── */
+
+.section {
+  padding-block: var(--section);
+}
+
+section[id] {
+  scroll-margin-top: 92px;
+}
+
+.section-alt {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+/* ── Comparison table ───────────────────────────────────────────────── */
+
+.compare-wrap {
+  margin-top: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+.compare thead th {
+  text-align: start;
+  padding: 16px 22px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: #f6f6f4;
+  border-block-end: 1px solid var(--line);
+}
+
+[dir='rtl'] .compare thead th {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.92rem;
+}
+
+.compare thead th + th {
+  color: var(--primary-dark);
+}
+
+.compare tbody th,
+.compare tbody td {
+  padding: 18px 22px;
+  text-align: start;
+  vertical-align: top;
+  border-block-start: 1px solid var(--line);
+}
+
+.compare tbody th {
+  font-weight: 500;
+  color: var(--ink-3);
+  width: 46%;
+}
+
+.compare tbody td {
+  font-weight: 600;
+  background: var(--primary-wash);
+  color: #0d2b26;
+}
+
+/* ── Features ───────────────────────────────────────────────────────── */
+
+.features {
+  margin-top: clamp(32px, 4vw, 56px);
+  display: grid;
+  gap: clamp(48px, 6vw, 84px);
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: 'text figure';
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.feature-flip {
+  grid-template-areas: 'figure text';
+}
+
+.feature-wide {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'figure' 'text';
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.feature-wide .feature-text {
+  max-width: 74ch;
+}
+
+.feature-text-only {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'text';
+}
+
+.feature-text-only .feature-text {
+  max-width: 78ch;
+  margin-inline: auto;
+}
+
+/* With no picture beside it, the ticks use the width instead of stacking. */
+.feature-text-only .ticks {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px 26px;
+}
+
+.feature-text {
+  grid-area: text;
+}
+
+.feature-figure {
+  grid-area: figure;
+}
+
+.feature-num {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  padding-block-end: 6px;
+  border-block-end: 2px solid var(--primary);
+}
+
+.feature-text p {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.ticks {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 0.93rem;
+}
+
+.ticks li {
+  position: relative;
+  padding-inline-start: 26px;
+  color: var(--ink);
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.45em;
+  width: 14px;
+  height: 8px;
+  border-inline-start: 2px solid var(--primary);
+  border-block-end: 2px solid var(--primary);
+  transform: rotate(-45deg);
+}
+
+[dir='rtl'] .ticks li::before {
+  transform: rotate(45deg);
+}
+
+/* The one line that says where the claim is proved, under a rare-thing body. */
+.feature-proof {
+  margin-top: 14px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--primary);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+/* ── The assistant, as an option ── */
+
+.ai {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.ai-body {
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+
+.ai-points {
+  margin-top: 20px;
+}
+
+/* ── Extras ── */
+
+.extras-list {
+  list-style: none;
+  margin: clamp(26px, 3vw, 38px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0 40px;
+}
+
+.extras-list li {
+  display: grid;
+  gap: 2px;
+  padding-block: 16px;
+  border-block-start: 1px solid var(--line);
+}
+
+.extra-k {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.extra-v {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.app-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* ── Journal band ───────────────────────────────────────────────────── */
+
+.band {
+  background:
+    radial-gradient(900px 400px at 15% 0%, rgba(45, 212, 191, 0.14), transparent 60%),
+    var(--band);
+  color: #f3f7f6;
+  padding-block: var(--section);
+}
+
+.band-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.band h2 {
+  color: #fff;
+}
+
+.band-foot {
+  margin-top: 24px;
+  font-size: 0.92rem;
+  color: #9fb6b1;
+  max-width: 46ch;
+}
+
+.journal-card {
+  background: #fbfbfa;
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  box-shadow: var(--shadow-lg);
+}
+
+.journal {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.journal thead th {
+  text-align: start;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-block-end: 1px solid var(--line);
+}
+
+[dir='rtl'] .journal thead th {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.86rem;
+}
+
+.journal tbody th,
+.journal tbody td,
+.journal tfoot th,
+.journal tfoot td {
+  padding: 11px 14px;
+  border-block-end: 1px solid #efefed;
+}
+
+.journal tbody th {
+  text-align: start;
+  font-weight: 500;
+}
+
+.journal td {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  width: 22%;
+  color: var(--ink-2);
+}
+
+.journal tfoot th,
+.journal tfoot td {
+  border-block-end: 0;
+  font-weight: 700;
+  background: #f1f1ef;
+  color: var(--ink);
+}
+
+/* ── Trades ─────────────────────────────────────────────────────────── */
+
+.trades-grid {
+  list-style: none;
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+}
+
+.trades-grid li {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.93rem;
+  color: var(--ink);
+  transition: border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.trades-grid li:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.trades-note {
+  margin-top: 22px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  max-width: 70ch;
+}
+
+/* ── What this version does not do yet ──────────────────────────────── */
+
+.limits-list {
+  list-style: none;
+  margin: clamp(26px, 3vw, 38px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.limits-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.limit-k {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.limit-v {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* ── FAQ ────────────────────────────────────────────────────────────── */
+
+.qa-list {
+  margin-top: 30px;
+  border-block-start: 1px solid var(--line);
+}
+
+.qa {
+  border-block-end: 1px solid var(--line);
+  padding-block: 6px;
+}
+
+.qa summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa summary::after {
+  content: '+';
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.qa[open] summary::after {
+  content: '–';
+}
+
+.qa p {
+  padding-block-end: 20px;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+/* ── Request ────────────────────────────────────────────────────────── */
+
+.request {
+  background:
+    linear-gradient(180deg, var(--primary-wash), var(--bg) 70%);
+  border-block-start: 1px solid var(--line);
+}
+
+.request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.request-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fcfcfb;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  min-height: 48px;
+  width: 100%;
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 123, 108, 0.18);
+}
+
+.field input:user-invalid,
+.field select:user-invalid {
+  border-color: #dc2626;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.privacy {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  max-width: 40ch;
+  line-height: 1.5;
+}
+
+.form-status {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  background: var(--primary-wash);
+  border: 1px solid #cfe6e0;
+  color: #0d3b34;
+}
+
+.form-status[data-kind='error'] {
+  background: #fdf2f2;
+  border-color: #f3cccc;
+  color: #8c1d1d;
+}
+
+.composed {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+}
+
+.composed pre {
+  margin: 0;
+  padding: 14px;
+  background: #f7f7f5;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.composed .btn {
+  justify-self: start;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────── */
+
+.site-foot {
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+  padding-block: 36px;
+}
+
+.foot-inner {
+  display: grid;
+  gap: 10px;
+}
+
+.foot-brand {
+  display: grid;
+}
+
+.foot-note {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+
+.foot-legal {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+
+@media (max-width: 1020px) {
+  .hero-grid,
+  .band-grid,
+  .request-grid,
+  .ai-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-figure {
+    order: -1;
+  }
+
+  .feature,
+  .feature-flip {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'text' 'figure';
+  }
+
+  .proof-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* The top bar and the hero already carry the request button; the header
+     keeps the brand and the language switch so nothing wraps at 390px. */
+  .head-actions .btn {
+    display: none;
+  }
+
+  .brand-name {
+    white-space: nowrap;
+    font-size: 0.98rem;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .head-inner {
+    gap: 12px;
+    min-height: 66px;
+  }
+
+  .head-actions {
+    margin-inline-start: auto;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .topbar-inner {
+    font-size: 0.8rem;
+    gap: 10px;
+  }
+
+  .compare tbody th,
+  .compare tbody td,
+  .compare thead th {
+    padding: 14px;
+  }
+
+  .compare tbody th {
+    width: 50%;
+  }
+
+  .request-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journal {
+    font-size: 0.86rem;
+  }
+
+  .journal tbody th,
+  .journal tbody td,
+  .journal tfoot th,
+  .journal tfoot td {
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .proof-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
